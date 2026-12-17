@@ -353,7 +353,200 @@ Work through these resources before starting the implementation. Test the basic 
 
 ## Task 10: VRPS, OSCILLOSCOPE
 
-Soon
+**Electronics Hands-On Lab Tasks: VRPS and Oscilloscope**
+
+### Sub-Task 1 - “Make Something That Shouldn't Work”
+
+Grab these items from the lab bench for your team:
+- Breadboard
+- LED
+- Resistors
+- Capacitors
+- Diodes
+- Push button
+- Jumper wires
+- Soldering iron
+- Solder
+- Multimeter
+- Keysight 4-channel oscilloscope
+- Variable DC power supply
+
+Here is your first build challenge - no circuit diagrams will be provided, so figure it out as a team:
+
+> “Build a circuit that produces a visible response when you press the button. The response must change when you change the input conditions.”
+
+Use the reference materials on your desk to guide your build:
+- Component datasheets
+- Basic electronics reference
+- Resistor colour-code sheet
+- Soldering guide
+- Oscilloscope quick-start guide
+- Component box
+
+#### What You’ll Pick Up Along the Way
+As you wire things up and troubleshoot why something isn't lighting up, you'll naturally get a handle on:
+- Why resistor orientation doesn't matter
+- Why LED polarity matters
+- Why capacitor polarity matters
+- Why diode polarity matters
+- Component identification
+- Reading resistor colour codes
+- How breadboard rails and rows connect internally
+- Checking continuity
+- Setting up a common ground
+- Basic circuit operation
+
+**Reference:** [Collin's Lab: Breadboards & Perfboards (Adafruit)](https://learn.adafruit.com/collins-lab-breadboards-and-perfboards?view=all) - Shows how a breadboard lets you build, change, and restart a circuit without soldering.
+
+### Sub-Task 2 - “Test out ur soldering skills”
+
+Now move that exact same circuit onto a PCB or perfboard.
+
+We aren't going to hand you settings like "Use a 350°C chisel tip." Instead, use the soldering station with the different tips and solder types at your bench along with the small reference sheet.
+
+#### Challenge
+> “Transfer your working prototype onto this board so that it survives a mechanical inspection and works reliably.”
+
+As a team, decide on:
+- Which solder type to use
+- Soldering iron temperature
+- Tip shape and size
+- How much solder to feed
+- How long to heat the joint
+- How to bend and form component leads
+- Whether to trim leads before or after soldering
+- How to verify a clean joint
+
+Once you're done, compare your work against the deliberately bad sample boards at the front bench:
+- Cold joint
+- Excessive solder
+- Insufficient solder
+- Overheated/lifted pad
+- Solder bridge
+- Poor lead positioning
+
+Ask yourselves:
+
+> “Which of these joints would you actually trust inside a satellite, drone, or car?”
+
+Judge your own joints by inspecting them closely - not by memorizing rules.
+
+**Reference:** [Collin's Lab: Soldering (Adafruit)](https://learn.adafruit.com/collins-lab-soldering/video) - Covers heating the lead and pad evenly for a proper joint.
+
+### Sub-Task 3 - “The Circuit Has a Secret Fault”
+
+Swap your board with another team's working circuit - or grab a pre-faulted board from the coordinators - where ONE fault has been secretly introduced.
+
+It could be anything from:
+- Wrong resistor value
+- Reversed LED
+- Disconnected ground
+- Bad solder joint
+- Solder bridge
+- Loose wire
+- Wrong capacitor
+- Short circuit
+- Partially broken connection
+
+#### Mission
+> “Your circuit worked yesterday. Today it doesn't. You have 20 minutes to determine why.”
+
+No one is going to tell you which instrument to reach for. Decide as a team whether you need:
+- Visual inspection
+- Multimeter
+- Continuity test
+- Resistance measurement
+- Voltage measurement
+- Oscilloscope
+
+Treat the oscilloscope and multimeter as actual debugging tools to hunt down the bug rather than just textbook instruments.
+
+### Sub-Task 4 - “The Multimeter Says Everything Is Fine…”
+
+Next, take a circuit that generates a fast transient signal, such as:
+- Button → RC network → LED/transistor
+
+On a multimeter, everything looks normal, because the action happens too fast for a standard meter to catch.
+
+#### Challenge
+> “The circuit behaves differently when you press the button quickly and slowly. Find out what the circuit is actually doing.”
+
+Use the scope to capture and measure:
+- Voltage vs. time
+- Waveform shape
+- Amplitude
+- Frequency
+- Period
+- Rise time
+- Fall time
+- DC offset
+- Peak-to-peak voltage
+- Triggering
+- Time/div
+- Volts/div
+
+We won't tell you which buttons to press right away. Grab the Keysight oscilloscope quick guide on your desk and get started:
+
+> “You have four channels. Make the oscilloscope show you what the circuit is doing.”
+
+**Reference:** [How to use an oscilloscope (Rohde & Schwarz)](https://www.rohde-schwarz.com/in/knowledge-center/videos/precision-in-under-10-minutes-how-to-use-an-oscilloscope_251220-1496350.html) - Covers fundamental oscilloscope operation and setup.
+
+### Sub-Task 5 - “Four Eyes Are Better Than One”
+
+Now put all four channels of your Keysight oscilloscope to work on a multi-stage circuit, such as:
+- Input → RC filter → transistor → output
+
+Hook up your probes to observe all four points simultaneously:
+- **CH1:** Input
+- **CH2:** Capacitor voltage
+- **CH3:** Transistor/base signal
+- **CH4:** Output
+
+#### Challenge
+> “Something changes between the input and output. Find exactly where the change happens.”
+
+Comparing signals side-by-side makes it obvious why multi-channel scopes exist. Pay attention to:
+- Channel selection
+- Probe attenuation settings
+- Proper ground clip placement
+- AC/DC coupling
+- Vertical scaling (Volts/div)
+- Trigger source and level
+- Comparing waveforms across stages
+- Phase and time delay
+- Simultaneous measurements
+
+**Note:** Has to be done in front of a coordinator.
+
+**Reference:** Revisit the Rohde & Schwarz explainer video from Sub-Task 4 for core controls, and check [Keysight's Oscilloscopes and Triggering](https://www.keysight.com/blogs/en/tech/educ/2024/oscilloscopes) article if you get stuck locking in your trigger.
+
+### Sub-Task 6 - “Congratulations. You Broke It.”
+
+For the final task, grab one of the protected low-voltage failure boards (for example: 5 V supply → resistor → LED/load) loaded with cheap, replaceable parts.
+
+Run through each scenario below and observe what happens:
+- **Failure Card A:** “The supply is set to 5 V. What happens if you accidentally set it to 12 V?”
+- **Failure Card B:** “What happens if the output terminals are shorted?”
+- **Failure Card C:** “What happens if you reverse the polarity?”
+- **Failure Card D:** “What happens if the current limit is set extremely high?”
+- **Failure Card E:** “What happens if the current limit is set extremely low?”
+- **Failure Card F:** “What happens when you connect the load before configuring the supply?”
+
+#### Lab Safety Rules
+Do not run uncontrolled failure tests on your main circuits or expensive lab gear. Only run these scenarios on the dedicated sacrificial failure boards equipped with:
+- Cheap resistors
+- LEDs
+- Replaceable diodes
+- Resettable fuses
+- Current-limiting resistors
+- Low-voltage supply limits
+- Inexpensive connectors
+
+Watch how components react when pushed past their limits - safely on a sacrificial board rather than on your project hardware.
+
+**Note:** Shouldn’t be done with an oscilloscope - use a multimeter.
+
+**Reference:** [Protohaven Bench Power Supply Tutorial](https://wiki.protohaven.org/books/tool-guides/page/bench-power-supply-tool-tutorial)
 
 ---
 
