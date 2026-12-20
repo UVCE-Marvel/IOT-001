@@ -219,7 +219,7 @@ Using NumPy, investigate the encoded array, reshape it into a square matrix, exp
 
 Can you crack the code and complete Operation Blackout?
 
-**Download the Numpy Array:** [https://drive.google.com/file/d/1lbzxfFuLJSNRXZqT63z8teFWCT44xfRk/view?usp=drivesdk](https://drive.google.com/file/d/1lbzxfFuLJSNRXZqT63z8teFWCT44xfRk/view?usp=drivesdk)
+**Download the Numpy Array:** [https://drive.google.com/file/d/1lbzxfFuLJSNRXZqT63z8teFWCT44xfRk/view?usp=drivesdk](https://drive.google.com/drive/folders/1fFbqNZmOJLKfpyMDhLCTFwPnux0FdcJd)
 
 ### Learning Resources
 
